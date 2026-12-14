@@ -25,6 +25,10 @@ def manifest(): return send_file("manifest.json")
 @app.route('/icon.png')
 def icon(): return send_file("icon.png")
 
+@app.route('/HerSeyIndir.apk')
+def apk_indir():
+    return send_file("HerSeyIndir.apk", as_attachment=True)
+
 @app.route('/')
 def ana_sayfa(): return send_file("index.html")
 
