@@ -7,7 +7,7 @@
 <link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/icon.png"><meta name="theme-color" content="#4f46e5"><title>HerŞeyİndir Stüdyo | Tek Linkle Medya & Edit Aracı</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
-  body { background: radial-gradient(circle at top, #1e1b4b, #090d16 65%); color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+  body { transition: background 0.6s ease;  background: radial-gradient(circle at top, #1e1b4b, #090d16 65%); color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px; }
   .navbar { width: 100%; max-width: 920px; display: flex; justify-content: space-between; align-items: center; padding: 15px 25px; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; margin-bottom: 20px; }
   .logo { font-size: 23px; font-weight: 900; background: linear-gradient(90deg, #818cf8, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
   .ad-box { width: 100%; max-width: 920px; border: 1px dashed #475569; background: rgba(15,23,42,0.5); color: #64748b; text-align: center; padding: 12px; border-radius: 12px; font-size: 12px; margin-bottom: 20px; }
@@ -284,6 +284,29 @@
     d.innerHTML = res.basarili ? dlBtn(res.dosya, '🔗 QR İndir') : "❌ Hata: " + res.hata;
   }
 
+</script>
+<script>
+  var temalar = [
+    "radial-gradient(circle at top, #1e1b4b, #090d16 65%)", // 1. Varsayılan Mor-Lacivert
+    "radial-gradient(circle at top, #064e3b, #090d16 65%)", // 2. Zümrüt Yeşili
+    "radial-gradient(circle at top, #701a75, #090d16 65%)", // 3. Neon Pembe-Mor
+    "radial-gradient(circle at top, #1e3a8a, #090d16 65%)", // 4. Derin Okyanus Mavisi
+    "radial-gradient(circle at top, #7c2d12, #090d16 65%)", // 5. Gün Batımı Turuncu
+    "radial-gradient(circle at top, #312e81, #020617 65%)"  // 6. Gece İndigo
+  ];
+  var aktifTema = 0;
+
+  function temaDegistir() {
+    aktifTema = (aktifTema + 1) % temalar.length;
+    document.body.style.background = temalar[aktifTema];
+  }
+
+  // Ekranda herhangi bir butona veya sekmeye her basıldığında rengi değiştir
+  document.addEventListener('click', function(e) {
+    if (e.target.tagName === 'BUTTON' || e.target.closest('button')) {
+      temaDegistir();
+    }
+  });
 </script>
 </body>
 </html>
