@@ -19,6 +19,12 @@ def temizle():
 
 threading.Thread(target=temizle, daemon=True).start()
 
+@app.route('/manifest.json')
+def manifest(): return send_file("manifest.json")
+
+@app.route('/icon.png')
+def icon(): return send_file("icon.png")
+
 @app.route('/')
 def ana_sayfa(): return send_file("index.html")
 
@@ -140,3 +146,4 @@ def api_donustur():
 if __name__ == '__main__':
     port = int(os.environ.get("PORT", 10000))
     app.run(host='0.0.0.0', port=port)
+
