@@ -26,6 +26,25 @@
   .dl-btn { margin-top: 8px; padding: 10px 20px; background: #10b981; color: #020617; border: none; border-radius: 10px; font-weight: 800; cursor: pointer; }
   video, audio { width: 100%; border-radius: 12px; margin: 12px 0; background: #000; max-height: 260px; }
   .faq { width: 100%; max-width: 880px; margin-top: 25px; background: rgba(15, 23, 42, 0.7); border: 1px solid #1e293b; border-radius: 16px; padding: 22px; }
+
+  @keyframes suzul {
+    0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+    15% { opacity: 0.35; }
+    85% { opacity: 0.35; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+  .yagan-ikon {
+    position: fixed;
+    top: -50px;
+    z-index: 0;
+    pointer-events: none;
+    user-select: none;
+    animation: suzul linear infinite;
+  }
+  .navbar, .hero, .tabs, .card, .faq, .ad-box, div[style*="max-width:920px"] {
+    position: relative;
+    z-index: 2;
+  }
 </style>
 </head>
 <body>
@@ -307,6 +326,41 @@
       temaDegistir();
     }
   });
+</script>
+<script>
+  var tamTemalar = [
+    { bg: "radial-gradient(circle at top, #1e1b4b, #090d16 75%)", border: "rgba(129, 140, 248, 0.35)" },
+    { bg: "radial-gradient(circle at top, #064e3b, #022c22 75%)", border: "rgba(52, 211, 153, 0.35)" },
+    { bg: "radial-gradient(circle at top, #831843, #1f0712 75%)", border: "rgba(244, 114, 182, 0.35)" },
+    { bg: "radial-gradient(circle at top, #1e3a8a, #090d16 75%)", border: "rgba(56, 189, 248, 0.35)" },
+    { bg: "radial-gradient(circle at top, #7c2d12, #1c0a03 75%)", border: "rgba(251, 146, 60, 0.35)" },
+    { bg: "radial-gradient(circle at top, #4c1d95, #0f0524 75%)", border: "rgba(192, 132, 252, 0.35)" }
+  ];
+  var temaIndex = 0;
+
+  // Ekranda herhangi bir yere (boşluk veya buton) tıklandığında komple renk değiştir
+  document.addEventListener('click', function(e) {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+    temaIndex = (temaIndex + 1) % tamTemalar.length;
+    document.body.style.background = tamTemalar[temaIndex].bg;
+    document.querySelectorAll('.card, .navbar, .tabs').forEach(function(el) {
+      el.style.borderColor = tamTemalar[temaIndex].border;
+    });
+  });
+
+  // Yukarıdan aşağıya süzülen ikon yağmuru oluşturucu
+  var ikonlar = ['❤️', '🎵', '🎶', '🎬', '▶️', '📥', '⚡', '🎧', '📱', '✨'];
+  setInterval(function() {
+    var el = document.createElement('div');
+    el.className = 'yagan-ikon';
+    el.innerText = ikonlar[Math.floor(Math.random() * ikonlar.length)];
+    el.style.left = Math.random() * 96 + 'vw';
+    el.style.fontSize = (Math.random() * 14 + 14) + 'px';
+    var sure = Math.random() * 5 + 5;
+    el.style.animationDuration = sure + 's';
+    document.body.appendChild(el);
+    setTimeout(function() { el.remove(); }, sure * 1000);
+  }, 550);
 </script>
 </body>
 </html>
