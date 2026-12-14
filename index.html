@@ -1,0 +1,274 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>HerŞeyİndir Stüdyo | Tek Linkle Medya & Edit Aracı</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+  body { background: radial-gradient(circle at top, #1e1b4b, #090d16 65%); color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+  .navbar { width: 100%; max-width: 920px; display: flex; justify-content: space-between; align-items: center; padding: 15px 25px; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; margin-bottom: 20px; }
+  .logo { font-size: 23px; font-weight: 900; background: linear-gradient(90deg, #818cf8, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .ad-box { width: 100%; max-width: 920px; border: 1px dashed #475569; background: rgba(15,23,42,0.5); color: #64748b; text-align: center; padding: 12px; border-radius: 12px; font-size: 12px; margin-bottom: 20px; }
+  .tabs { display: flex; gap: 8px; width: 100%; max-width: 880px; background: #0f172a; padding: 8px; border-radius: 16px; border: 1px solid #1e293b; margin-bottom: 20px; flex-wrap: wrap; }
+  .tab-btn { flex: 1; min-width: 120px; padding: 13px; border: none; border-radius: 12px; background: transparent; color: #94a3b8; font-weight: 700; cursor: pointer; font-size: 13px; }
+  .tab-btn.active { background: linear-gradient(90deg, #4f46e5, #9333ea); color: white; }
+  .card { width: 100%; max-width: 880px; background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; padding: 28px; }
+  .hidden { display: none; }
+  input[type="text"], select, input[type="file"] { width: 100%; padding: 12px; margin-top: 6px; margin-bottom: 14px; border-radius: 12px; border: 1px solid #334155; background: #020617; color: white; font-size: 14px; }
+  .btn-main { width: 100%; padding: 14px; border: none; border-radius: 12px; background: linear-gradient(90deg, #4f46e5, #ec4899); color: white; font-size: 14px; font-weight: 800; cursor: pointer; }
+  .btn-green { background: linear-gradient(90deg, #059669, #0d9488); }
+  .btn-purple { background: linear-gradient(90deg, #7c3aed, #db2777); }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .tool-box { background: #020617; padding: 20px; border-radius: 14px; border: 1px solid #1e293b; display: flex; flex-direction: column; justify-content: space-between; }
+  .status { margin-top: 10px; text-align: center; font-weight: 600; font-size: 13px; }
+  .dl-btn { margin-top: 8px; padding: 10px 20px; background: #10b981; color: #020617; border: none; border-radius: 10px; font-weight: 800; cursor: pointer; }
+  video, audio { width: 100%; border-radius: 12px; margin: 12px 0; background: #000; max-height: 260px; }
+  .faq { width: 100%; max-width: 880px; margin-top: 25px; background: rgba(15, 23, 42, 0.7); border: 1px solid #1e293b; border-radius: 16px; padding: 22px; }
+</style>
+</head>
+<body>
+  <div class="navbar"><span class="logo">⚡ HerŞeyİndir Stüdyo</span><span style="font-size:12px;color:#94a3b8;">Hepsi Bir Arada Medya Platformu</span></div>
+  <div class="ad-box">[ REKLAM ALANI — 728x90 Üst Banner / Google AdSense ]</div>
+
+  <div class="tabs">
+    <button type="button" class="tab-btn active" id="b1" onclick="ac('t1','b1')">📥 Link İndirici</button>
+    <button type="button" class="tab-btn" id="b2" onclick="ac('t2','b2')">🎬 Klip Yapıcı</button>
+    <button type="button" class="tab-btn" id="b3" onclick="ac('t3','b3')">✂️ Sürükle & Kes</button>
+    <button type="button" class="tab-btn" id="b4" onclick="ac('t4','b4')">🎵 Ses & Video Stüdyo</button>
+    <button type="button" class="tab-btn" id="b5" onclick="ac('t5','b5')">🖼️ Foto & QR Araçları</button>
+  </div>
+
+  <div id="t1" class="card">
+    <label>Video veya Müzik Linkini Yapıştırın:</label>
+    <input type="text" id="url" placeholder="https://...">
+    <label>İndirme Seçeneği:</label>
+    <select id="fmt">
+      <option value="mp4">🎬 Klipli İndir (1080p Video + Ses - MP4)</option>
+      <option value="sessiz">🔇 Sadece Video İndir (Sessiz MP4)</option>
+      <option value="mp3">🎵 Videodan Ses Ayır / Sadece Ses İndir (MP3)</option>
+    </select>
+    <button type="button" class="btn-main" onclick="indir()">HEMEN İNDİR</button>
+    <div id="d1" class="status"></div>
+  </div>
+
+  <div id="t2" class="card hidden">
+    <label>1. Fotoğraf veya Video Seçin:</label>
+    <input type="file" id="gorsel" accept="image/*,video/*">
+    <label>2. Eklenecek Müziği Seçin (MP3/WAV):</label>
+    <input type="file" id="ses" accept="audio/*">
+    <button type="button" class="btn-main btn-green" onclick="klip()">KLİBİ OLUŞTUR VE İNDİR</button>
+    <div id="d2" class="status"></div>
+  </div>
+
+  <div id="t3" class="card hidden">
+    <h3 style="color:#818cf8;margin-bottom:6px;">✂️ Görsel Video / Ses Kesici (Sürükle & Kes)</h3>
+    <input type="file" id="kirpDosya" accept="video/*,audio/*" onchange="medyaYukle()">
+    <div id="onizlemeAlani" class="hidden">
+      <video id="videoOynatici" controls class="hidden"></video>
+      <audio id="sesOynatici" controls class="hidden"></audio>
+      <div id="timelineKutu" style="position:relative; height:52px; background:#020617; border:2px solid #334155; border-radius:12px; margin:16px 0; user-select:none; touch-action:none;">
+        <div id="seciliAlan" style="position:absolute; top:0; bottom:0; left:0%; width:100%; background:linear-gradient(90deg, rgba(99,102,241,0.35), rgba(16,185,129,0.35)); border-top:3px solid #818cf8; border-bottom:3px solid #10b981;"></div>
+        <div id="solTutamac" style="position:absolute; top:-4px; bottom:-4px; left:0%; width:18px; margin-left:-9px; background:#818cf8; border-radius:6px; cursor:ew-resize; display:flex; align-items:center; justify-content:center;"><span style="color:#020617;font-weight:900;font-size:12px;">||</span></div>
+        <div id="sagTutamac" style="position:absolute; top:-4px; bottom:-4px; left:100%; width:18px; margin-left:-9px; background:#10b981; border-radius:6px; cursor:ew-resize; display:flex; align-items:center; justify-content:center;"><span style="color:#020617;font-weight:900;font-size:12px;">||</span></div>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-size:13px; color:#cbd5e1; margin-bottom:14px;">
+        <span>Başlangıç: <b id="lblBas" style="color:#818cf8;">00:00</b></span>
+        <span>Seçili Süre: <b id="lblSure" style="color:#f472b6;">00:00</b></span>
+        <span>Bitiş: <b id="lblBit" style="color:#10b981;">00:00</b></span>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <button type="button" class="btn-main" style="background:#1e293b;border:1px solid #4f46e5;flex:1;" onclick="seciliOynat()">▶️ Seçili Yeri İzle / Dinle</button>
+        <button type="button" class="btn-main btn-green" style="flex:1;" onclick="fareKesOnayla()">✂️ HEMEN KES VE İNDİR (1080p)</button>
+      </div>
+    </div>
+    <div id="d3" class="status"></div>
+  </div>
+  <div id="t4" class="card hidden">
+    <div class="grid-2">
+      <div class="tool-box">
+        <div>
+          <h3 style="color:#f472b6;margin-bottom:6px;">🎵 TikTok Ses Efektleri</h3>
+          <input type="file" id="efektDosya" accept="audio/*">
+          <select id="efektTur">
+            <option value="slowed">🌙 Slowed + Reverb</option>
+            <option value="spedup">⚡ Sped Up (Hızlandırılmış)</option>
+            <option value="bass">🔊 Bass Boosted (Güçlü Bas)</option>
+          </select>
+        </div>
+        <button type="button" class="btn-main btn-purple" onclick="sesEfektYap()">Efekti Uygula & İndir</button>
+        <div id="d5" class="status"></div>
+      </div>
+      <div class="tool-box">
+        <div>
+          <h3 style="color:#34d399;margin-bottom:6px;">🎬 Hızlı Video Araçları</h3>
+          <input type="file" id="vidAracDosya" accept="video/*">
+          <select id="vidAracTur">
+            <option value="sikistir">📦 Video Boyutu Küçült</option>
+            <option value="gif">🎞️ Videodan GIF Yap (İlk 10 sn)</option>
+            <option value="ters">🔄 Videoyu Tersine Çevir</option>
+          </select>
+        </div>
+        <button type="button" class="btn-main btn-green" onclick="videoAracYap()">İşlemi Başlat & İndir</button>
+        <div id="d4" class="status"></div>
+      </div>
+      <div class="tool-box">
+        <div>
+          <h3 style="color:#fbbf24;margin-bottom:6px;">🔄 Format Dönüştürücü</h3>
+          <input type="file" id="convDosya">
+          <select id="convHedef"><option value="mp4">MP4 Video Yap</option><option value="mp3">MP3 Ses Yap</option></select>
+        </div>
+        <button type="button" class="btn-main" onclick="donustur()">Dönüştür & İndir</button>
+        <div id="d7" class="status"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="t5" class="card hidden">
+    <div class="grid-2">
+      <div class="tool-box">
+        <div><h3 style="color:#c084fc;margin-bottom:6px;">🪄 Yapay Zeka Arka Plan Silici</h3><input type="file" id="bgDosya" accept="image/*"></div>
+        <button type="button" class="btn-main btn-purple" onclick="fotoAracYap('arkaplan')">Arka Planı Sil (PNG)</button>
+        <div id="d8" class="status"></div>
+      </div>
+      <div class="tool-box">
+        <div><h3 style="color:#38bdf8;margin-bottom:6px;">🖼️ YouTube Kapak İndir</h3><input type="text" id="kapakUrl" placeholder="https://youtube.com..."></div>
+        <button type="button" class="btn-main" onclick="kapakIndir()">Kapağı İndir (HD)</button>
+        <div id="d6" class="status"></div>
+      </div>
+      <div class="tool-box">
+        <div><h3 style="color:#34d399;margin-bottom:6px;">🔗 QR Kod Oluşturucu</h3><select id="qrTur" style="margin-bottom:8px;">
+            <option value="ig">📸 Instagram Kullanıcı Adı</option>
+            <option value="tt">🎵 TikTok Kullanıcı Adı</option>
+            <option value="wp">💬 WhatsApp Numarası (905xx...)</option>
+            <option value="link">🔗 Web Sitesi Linki veya Metin</option>
+          </select>
+          <input type="text" id="qrMetin" placeholder="Kullanıcı adını (ör: ahmet) veya linki yazın..."></div>
+        <button type="button" class="btn-main btn-green" onclick="qrYap()">QR Kod İndir</button>
+        <div id="d9" class="status"></div>
+      </div>
+      <div class="tool-box">
+        <div>
+          <h3 style="color:#fbbf24;margin-bottom:6px;">📏 Fotoğraf Küçült & Dönüştür</h3>
+          <input type="file" id="optFoto" accept="image/*">
+          <select id="optHedef"><option value="jpg">JPG Yap (Küçük Boyut)</option><option value="webp">WebP Yap</option></select>
+        </div>
+        <button type="button" class="btn-main" onclick="fotoAracYap('optimize')">Küçült & İndir</button>
+        <div id="d10" class="status"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ad-box" style="margin-top:20px;">[ REKLAM ALANI — Alt Sponsor Banner ]</div>
+  <div class="faq">
+    <h3 style="color:#818cf8;margin-bottom:8px;">❓ Sıkça Sorulan Sorular</h3>
+    <p style="font-size:13px;color:#94a3b8;margin-bottom:6px;"><b>HerŞeyİndir Stüdyo ücretsiz mi?</b> Evet, tüm indirme, kesme, arka plan silme ve dönüştürme araçları sınırsız ve ücretsizdir.</p>
+    <p style="font-size:13px;color:#94a3b8;"><b>Telefona uygulama gibi kurulur mu?</b> Tarayıcı menüsünden "Ana Ekrana Ekle" diyerek uygulama simgesiyle kullanabilirsiniz.</p>
+  </div>
+  <div style="color:#475569;font-size:12px;margin-top:15px;">© 2026 HerŞeyİndir Stüdyo — Tüm Hakları Saklıdır.</div>
+<script>
+
+  var aktifMedya = null, onizlemeTimer = null, solYuzde = 0, sagYuzde = 100, toplamSure = 0, suruklenen = null;
+  function ac(id, btnId) {
+    document.querySelectorAll('.card').forEach(function(c) { c.classList.add('hidden'); });
+    document.getElementById(id).classList.remove('hidden');
+    document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+    document.getElementById(btnId).classList.add('active');
+  }
+  function dlBtn(dosya, yazi) { return '<button type="button" class="dl-btn" onclick="window.location.href=\'/dosya/' + dosya + '\'">' + yazi + '</button>'; }
+  function formatZaman(sn) { var dk = Math.floor(sn / 60), s = Math.floor(sn % 60); return (dk < 10 ? "0" : "") + dk + ":" + (s < 10 ? "0" : "") + s; }
+  function medyaYukle() {
+    var f = document.getElementById('kirpDosya').files[0]; if(!f) return;
+    var url = URL.createObjectURL(f), v = document.getElementById('videoOynatici'), a = document.getElementById('sesOynatici');
+    v.classList.add('hidden'); a.classList.add('hidden'); v.pause(); a.pause();
+    if(f.type.startsWith('audio/')) { a.src = url; a.classList.remove('hidden'); aktifMedya = a; } else { v.src = url; v.classList.remove('hidden'); aktifMedya = v; }
+    aktifMedya.onloadedmetadata = function() { toplamSure = aktifMedya.duration; solYuzde = 0; sagYuzde = 100; cizelgeGuncelle(); document.getElementById('onizlemeAlani').classList.remove('hidden'); };
+  }
+  function cizelgeGuncelle() {
+    document.getElementById('solTutamac').style.left = solYuzde + '%'; document.getElementById('sagTutamac').style.left = sagYuzde + '%';
+    document.getElementById('seciliAlan').style.left = solYuzde + '%'; document.getElementById('seciliAlan').style.width = (sagYuzde - solYuzde) + '%';
+    var basSn = (solYuzde / 100) * toplamSure, bitSn = (sagYuzde / 100) * toplamSure;
+    document.getElementById('lblBas').innerText = formatZaman(basSn); document.getElementById('lblBit').innerText = formatZaman(bitSn); document.getElementById('lblSure').innerText = formatZaman(Math.max(0, bitSn - basSn));
+  }
+  document.getElementById('solTutamac').addEventListener('mousedown', function() { suruklenen = 'sol'; }); document.getElementById('sagTutamac').addEventListener('mousedown', function() { suruklenen = 'sag'; });
+  document.getElementById('solTutamac').addEventListener('touchstart', function() { suruklenen = 'sol'; }); document.getElementById('sagTutamac').addEventListener('touchstart', function() { suruklenen = 'sag'; });
+  window.addEventListener('mouseup', function() { suruklenen = null; }); window.addEventListener('touchend', function() { suruklenen = null; });
+  window.addEventListener('mousemove', function(e) {
+    if(!suruklenen || !toplamSure) return;
+    var kutu = document.getElementById('timelineKutu').getBoundingClientRect();
+    var yuzde = Math.max(0, Math.min(100, ((e.clientX - kutu.left) / kutu.width) * 100));
+    if(suruklenen === 'sol') { solYuzde = Math.min(yuzde, sagYuzde - 2); if(aktifMedya) aktifMedya.currentTime = (solYuzde / 100) * toplamSure; }
+    else { sagYuzde = Math.max(yuzde, solYuzde + 2); if(aktifMedya) aktifMedya.currentTime = (sagYuzde / 100) * toplamSure; }
+    cizelgeGuncelle();
+  });
+  function seciliOynat() {
+    if(!aktifMedya) return; clearInterval(onizlemeTimer);
+    var basSn = (solYuzde / 100) * toplamSure, bitSn = (sagYuzde / 100) * toplamSure;
+    aktifMedya.currentTime = basSn; aktifMedya.play();
+    onizlemeTimer = setInterval(function() { if(aktifMedya.currentTime >= bitSn) { aktifMedya.pause(); clearInterval(onizlemeTimer); } }, 100);
+  }
+  async function fareKesOnayla() {
+    var f = document.getElementById('kirpDosya').files[0]; if(!f) return alert("Dosya seçin!");
+    var d = document.getElementById('d3'); d.innerHTML = "⏳ Kesiliyor...";
+    var fd = new FormData(); fd.append('dosya', f); fd.append('bas', ((solYuzde/100)*toplamSure).toFixed(2)); fd.append('bit', ((sagYuzde/100)*toplamSure).toFixed(2));
+    var res = await (await fetch('/api/kirp', {method:'POST', body:fd})).json();
+    d.innerHTML = res.basarili ? dlBtn(res.dosya, '📥 Kesilen Dosyayı İndir') : "❌ Hata: " + res.hata;
+  }
+  async function indir() {
+    var u = document.getElementById('url').value; if(!u) return alert("Link girin!");
+    var d = document.getElementById('d1'); d.innerHTML = "⏳ İndiriliyor...";
+    var res = await (await fetch('/api/indir', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({url:u, format:document.getElementById('fmt').value})})).json();
+    d.innerHTML = res.basarili ? dlBtn(res.dosya, '✅ Hazır! Cihazına İndir') : "❌ Hata: " + res.hata;
+  }
+  async function klip() {
+    var g = document.getElementById('gorsel').files[0], s = document.getElementById('ses').files[0]; if(!g || !s) return alert("Dosyaları seçin!");
+    var d = document.getElementById('d2'); d.innerHTML = "⏳ Hazırlanıyor...";
+    var fd = new FormData(); fd.append('gorsel', g); fd.append('ses', s);
+    var res = await (await fetch('/api/klip', {method:'POST', body:fd})).json();
+    d.innerHTML = res.basarili ? dlBtn(res.dosya, '🎬 Klibi İndir') : "❌ Hata: " + res.hata;
+  }
+  async function sesEfektYap() {
+    var f = document.getElementById('efektDosya').files[0]; if(!f) return alert("Ses seçin!");
+    var d = document.getElementById('d5'); d.innerHTML = "⏳ İşleniyor...";
+    var fd = new FormData(); fd.append('ses', f); fd.append('tur', document.getElementById('efektTur').value);
+    var res = await (await fetch('/api/ses-efekt', {method:'POST', body:fd})).json();
+    d.innerHTML = res.basarili ? dlBtn(res.dosya, '🎵 Sesi İndir') : "❌ Hata: " + res.hata;
+  }
+  async function videoAracYap() {
+    var f = document.getElementById('vidAracDosya').files[0]; if(!f) return alert("Video seçin!");
+    var d = document.getElementById('d4'); d.innerHTML = "⏳ İşleniyor...";
+    var fd = new FormData(); fd.append('video', f); fd.append('tur', document.getElementById('vidAracTur').value);
+    var res = await (await fetch('/api/video-arac', {method:'POST', body:fd})).json();
+    d.innerHTML = res.basarili ? dlBtn(res.dosya, '🎬 Dosyayı İndir') : "❌ Hata: " + res.hata;
+  }
+  async function donustur() {
+    var f = document.getElementById('convDosya').files[0]; if(!f) return alert("Dosya seçin!");
+    var d = document.getElementById('d7'); d.innerHTML = "⏳ Dönüştürülüyor...";
+    var fd = new FormData(); fd.append('dosya', f); fd.append('hedef', document.getElementById('convHedef').value);
+    var res = await (await fetch('/api/donustur', {method:'POST', body:fd})).json();
+    d.innerHTML = res.basarili ? dlBtn(res.dosya, '🔄 Dosyayı İndir') : "❌ Hata: " + res.hata;
+  }
+  async function fotoAracYap(tur) {
+    var f = document.getElementById(tur === 'arkaplan' ? 'bgDosya' : 'optFoto').files[0]; if(!f) return alert("Fotoğraf seçin!");
+    var d = document.getElementById(tur === 'arkaplan' ? 'd8' : 'd10'); d.innerHTML = "⏳ İşleniyor...";
+    var fd = new FormData(); fd.append('foto', f); fd.append('tur', tur); if(tur === 'optimize') fd.append('hedef', document.getElementById('optHedef').value);
+    var res = await (await fetch('/api/foto-arac', {method:'POST', body:fd})).json();
+    d.innerHTML = res.basarili ? dlBtn(res.dosya, '🖼️ Fotoğrafı İndir') : "❌ Hata: " + res.hata;
+  }
+  async function kapakIndir() {
+    var u = document.getElementById('kapakUrl').value; if(!u) return alert("Link girin!");
+    var d = document.getElementById('d6'); d.innerHTML = "⏳ Alınıyor...";
+    var res = await (await fetch('/api/kapak', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({url:u})})).json();
+    d.innerHTML = res.basarili ? dlBtn(res.dosya, '🖼️ Kapağı İndir') : "❌ Hata: " + res.hata;
+  }
+  async function qrYap() {
+    var m = document.getElementById('qrMetin').value; if(!m) return alert("Metin yazın!");
+    var d = document.getElementById('d9'); d.innerHTML = "⏳ Oluşturuluyor...";
+    var res = await (await fetch('/api/qr', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({metin:m, tur:document.getElementById('qrTur').value})})).json();
+    d.innerHTML = res.basarili ? dlBtn(res.dosya, '🔗 QR İndir') : "❌ Hata: " + res.hata;
+  }
+
+</script>
+</body>
+</html>
